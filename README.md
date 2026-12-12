@@ -1,5 +1,7 @@
 # Schoolsera
 
+[![CI](https://github.com/KAREEMALMOSAFII/schoolsera/actions/workflows/ci.yml/badge.svg)](https://github.com/KAREEMALMOSAFII/schoolsera/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A backend for an online-courses platform in the style of Udemy: authors publish courses made of lectures and video resources, students sign up, pay through PayPal and watch. Built with Spring Boot 3, PostgreSQL and JWT.
 
 This is a learning project, so the README says plainly what works and what is still a draft (see [Status](#status)).
