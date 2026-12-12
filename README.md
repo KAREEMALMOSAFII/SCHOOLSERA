@@ -50,7 +50,7 @@ Everything secret is read from environment variables (see `.env.example`): the d
 
 This was built to learn, and some parts are unfinished:
 
-- **Authorization rules are disabled.** `SecurityConfiguration` has the per-role `requestMatchers` commented out and ends with `anyRequest().permitAll()`. JWT authentication works, but the role checks still need switching back on before this could be deployed.
+- **Authorization is enforced.** Registration, confirmation codes, login, the PayPal browser redirects (`/payment/**`) and `/actuator/health` are public. `/Author/**` needs the `AUTHOR` role, `/Student/**` a student role, and everything else a valid JWT. This was switched on without an end-to-end test against a live database, so treat the exact rule set as the first thing to verify.
 - **Videos are stored in PostgreSQL** (a `@Lob` byte array on `Resources`), not in object storage. A Backblaze B2 client bean is configured but the upload path does not use it yet.
 - **PayPal.** Checkout and payment execution run against the sandbox, but the success callback still adds a hard-coded course (id 1) and `/Student/Add_Course_To_my_account` uses a fixed 10 USD placeholder amount. Neither is tied to the course the student chose yet.
 - **Tests.** There is only the empty context-load test.

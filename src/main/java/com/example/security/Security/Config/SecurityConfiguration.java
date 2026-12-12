@@ -38,14 +38,23 @@ public class SecurityConfiguration {
         http.csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req->
                       req
-
-                        //        .requestMatchers("/Author/**").hasRole(Roles.AUTHOR.name())
-                               //.requestMatchers("/Resources/stream").authenticated()
-                               // .requestMatchers("/Student/**").hasRole(Roles.SIMPLE_STUDENT.name())
-                               // .requestMatchers("/Course/**").hasAnyRole(Roles.SIMPLE_STUDENT.name(),Roles.AUTHOR.name())
-                               // .requestMatchers("/Lecture/**").hasAnyRole(Roles.SIMPLE_STUDENT.name(),Roles.AUTHOR.name())
-
-                                .anyRequest().permitAll()
+                                // Public: registration, confirmation codes, login, PayPal browser redirects, health.
+                                .requestMatchers(
+                                        "/BaseUser/Author/Register",
+                                        "/BaseUser/Student/Register",
+                                        "/BaseUser/send_Confirmation_Code",
+                                        "/BaseUser/Regenerate_Confirmation_Code",
+                                        "/BaseUser/Login",
+                                        "/BaseUser/showMap",
+                                        "/",
+                                        "/payment/**",
+                                        "/actuator/health").permitAll()
+                                // Role-based areas.
+                                .requestMatchers("/Author/**").hasRole(Roles.AUTHOR.name())
+                                .requestMatchers("/Student/**").hasAnyRole(
+                                        Roles.SIMPLE_STUDENT.name(), Roles.ULTIMATE_STUDENT.name())
+                                // Everything else (courses, lectures, video streaming, profile, mail) needs a valid token.
+                                .anyRequest().authenticated()
 
                 )
                // .formLogin(login->login.failureHandler(customLoginFailureHandler).loginPage("/BaseUser/Login").permitAll())
